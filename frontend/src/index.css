@@ -1,0 +1,23 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    color-scheme: light;
+  }
+
+  html.dark {
+    color-scheme: dark;
+  }
+}
+
+@layer utilities {
+  .card-surface {
+    @apply bg-white dark:bg-slate-900 rounded-2xl border border-emerald-100 dark:border-emerald-900/60 shadow-sm dark:shadow-none transition-colors duration-200;
+  }
+
+  .input-surface {
+    @apply bg-white dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-900 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500;
+  }
+}
