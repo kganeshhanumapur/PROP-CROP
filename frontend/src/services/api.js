@@ -21,6 +21,12 @@ async function request(path, options = {}) {
   const res = await fetch(`${API_BASE}${path}`, { ...options, headers });
   if (!res.ok) {
     let message = `Request failed (${res.status})`;
+    const isLocalHost = ["localhost", "127.0.0.1"].includes(window.location.hostname);
+    if (!ROOT_API_URL && !isLocalHost && (res.status === 404 || res.status === 405)) {
+      throw new Error(
+        "Backend API is not connected yet. Host backend/ (Render, Railway, or Hugging Face Spaces), set VITE_API_URL in Vercel Environment Variables, and redeploy."
+      );
+    }
     try {
       const errJson = await res.json();
       message = errJson.error || message;
